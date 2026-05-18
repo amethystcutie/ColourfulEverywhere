@@ -1,4 +1,4 @@
-package com.buuz135.darkmodeeverywhere;
+package gay.amethyst.colourfuleverywhere;
 
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;

@@ -1,4 +1,4 @@
-package com.buuz135.darkmodeeverywhere;
+package gay.amethyst.colourfuleverywhere;
 
 import com.mojang.logging.LogUtils;
 import java.util.HashSet;

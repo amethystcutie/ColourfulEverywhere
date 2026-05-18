@@ -3,7 +3,8 @@
 uniform sampler2D Sampler0;
 uniform vec4 ColorModulator;
 uniform vec3 PerceptionScale;
-uniform float DivideFactor;
+uniform vec3 LightColour;
+uniform vec3 DarkColour;
 
 in vec2 texCoord0;
 
@@ -20,11 +21,15 @@ void main() {
         discard;
     }
 
-    float grey = sum(color.rgb * PerceptionScale);
-    vec3 dif = abs(color.rgb - vec3(grey));
-    vec3 scaled = pow(dif, 1.0 - PerceptionScale);
-    float perceivedSaturation = length(scaled);
-    color.rgb /= mix(DivideFactor, 1.0, pow(perceivedSaturation, 0.35));
+    float maxCol = max(max(color.r, color.g), color.b);
+    float minCol = min(min(color.r, color.g), color.b);
+    float saturation = maxCol - minCol;
+
+    float value = sum(color.rgb * PerceptionScale);
+
+    if (saturation < 0.05) {
+        color.rgb = mix(DarkColour, LightColour, value);
+    }
 
     fragColor = color * ColorModulator;
 }

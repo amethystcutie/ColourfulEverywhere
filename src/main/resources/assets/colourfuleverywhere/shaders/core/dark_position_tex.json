@@ -4,12 +4,11 @@
         "srcrgb": "srcalpha",
         "dstrgb": "1-srcalpha"
     },
-    "vertex": "position_tex_color",
-    "fragment": "darkmodeeverywhere:dark_position_tex_color",
+    "vertex": "position_tex",
+    "fragment": "colourfuleverywhere:dark_position_tex",
     "attributes": [
         "Position",
-        "UV0",
-        "Color"
+        "UV0"
     ],
     "samplers": [
         { "name": "Sampler0" }
@@ -19,6 +18,7 @@
         { "name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
         { "name": "ColorModulator", "type": "float", "count": 4, "values": [ 1.0, 1.0, 1.0, 1.0 ] },
         { "name": "PerceptionScale", "type": "float", "count": 3, "values": [ 0.299, 0.587, 0.114 ] },
-        { "name": "DivideFactor", "type":  "float", "count": 1, "values": [ 5.5 ] }
+        { "name": "LightColour", "type":  "float", "count": 3, "values": [ 1.0, 0.773, 0.855 ] },
+        { "name": "DarkColour", "type":  "float", "count": 3, "values": [ 1.0, 0.427, 0.635 ] }
     ]
 }

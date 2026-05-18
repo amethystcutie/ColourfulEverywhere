@@ -1,8 +1,8 @@
-package com.buuz135.darkmodeeverywhere.mixins;
+package gay.amethyst.colourfuleverywhere.mixins;
 
-import com.buuz135.darkmodeeverywhere.ClassUtil;
-import com.buuz135.darkmodeeverywhere.ClientProxy;
-import com.buuz135.darkmodeeverywhere.ShaderConfig;
+import gay.amethyst.colourfuleverywhere.ClassUtil;
+import gay.amethyst.colourfuleverywhere.ClientProxy;
+import gay.amethyst.colourfuleverywhere.ShaderConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;

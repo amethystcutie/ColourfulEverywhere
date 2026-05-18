@@ -1,4 +1,4 @@
-package com.buuz135.darkmodeeverywhere;
+package gay.amethyst.colourfuleverywhere;
 
 
 import net.neoforged.neoforge.common.ModConfigSpec;
@@ -26,6 +26,10 @@ public class DarkConfig {
         public ModConfigSpec.ConfigValue<Boolean> SHOW_BUTTON_IN_TITLE_SCREEN;
         public ModConfigSpec.ConfigValue<List<? extends String>> METHOD_SHADER_BLACKLIST;
         public ModConfigSpec.ConfigValue<Boolean> METHOD_SHADER_DUMP;
+
+        public ModConfigSpec.ConfigValue<List<? extends String>> PRESETS;
+
+        public boolean reloadNextTime = false;
 
         public Client() {
             final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
@@ -88,6 +92,12 @@ public class DarkConfig {
                 .translation(TRANSLATION_KEY_BASE + "button_position_y")
                 .defineInRange("MAIN_Y", 40, 0, Integer.MAX_VALUE);
             BUILDER.pop();
+
+            PRESETS = BUILDER.comment("Format: Name|LightHex|DarkHex|TextHex")
+                    .defineList("PRESETS",
+                            List.of("Pink|ffc5da|ff6da2|ff6da2", "Lavender|e1b3ff|773bc2|a156ff"),
+                            o -> o instanceof String && ((String) o).contains("|")
+                    );
 
             SPEC = BUILDER.build();
         }

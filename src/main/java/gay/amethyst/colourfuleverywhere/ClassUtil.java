@@ -1,4 +1,4 @@
-package com.buuz135.darkmodeeverywhere;
+package gay.amethyst.colourfuleverywhere;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphics;
@@ -48,5 +48,13 @@ public class ClassUtil {
     public static String getCallerClassName() {
         return StackWalker.getInstance()
                 .walk(ClassUtil::walkForCallerClassName);
+    }
+
+    // Extracts Red, Green, and Blue into a float array
+    public static float[] intToFloats(int color) {
+        float r = (float)((color >> 16) & 0xFF) / 255.0f;
+        float g = (float)((color >> 8) & 0xFF) / 255.0f;
+        float b = (float)(color & 0xFF) / 255.0f;
+        return new float[]{r, g, b};
     }
 }

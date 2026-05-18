@@ -1,4 +1,4 @@
-package com.buuz135.darkmodeeverywhere;
+package gay.amethyst.colourfuleverywhere;
 
 import com.mojang.logging.LogUtils;
 import net.neoforged.api.distmarker.Dist;
@@ -11,20 +11,21 @@ import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import org.slf4j.Logger;
 
-@Mod("darkmodeeverywhere")
+@Mod("colourfuleverywhere")
 public class DarkModeEverywhere {
 
     public static final Logger LOGGER = LogUtils.getLogger();
-    public static final String MODID = "darkmodeeverywhere";
+    public static final String MODID = "colourfuleverywhere";
 
     public DarkModeEverywhere(IEventBus modEventBus, ModContainer modContainer) {
         //modContainer.registerExtensionPoint(IExtensionPoint.DisplayTest.class, () -> new IExtensionPoint.DisplayTest(() -> "ANY", (remote, isServer) -> true));
-        if (FMLEnvironment.dist == Dist.CLIENT){
-            modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-            new ClientProxy(modEventBus, modContainer);
-        }
         modContainer.registerConfig(ModConfig.Type.CLIENT, DarkConfig.CLIENT.SPEC);
+        if (FMLEnvironment.dist == Dist.CLIENT){
+            new ClientProxy(modEventBus, modContainer);
+            modContainer.registerExtensionPoint(IConfigScreenFactory.class,
+                    (container, parent) -> ModConfigMenu.create(parent));
+        }
+
         //modEventBus.addListener(DarkConfig.CLIENT::onConfigReload);
     }
-
 }

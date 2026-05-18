@@ -1,7 +1,7 @@
-package com.buuz135.darkmodeeverywhere.mixins;
+package gay.amethyst.colourfuleverywhere.mixins;
 
-import com.buuz135.darkmodeeverywhere.ClassUtil;
-import com.buuz135.darkmodeeverywhere.ClientProxy;
+import gay.amethyst.colourfuleverywhere.ClassUtil;
+import gay.amethyst.colourfuleverywhere.ClientProxy;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.ShaderInstance;
 import org.spongepowered.asm.mixin.Mixin;

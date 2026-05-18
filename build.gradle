@@ -20,6 +20,7 @@ group = mod_group_id
 
 repositories {
     mavenLocal()
+    maven { url "https://maven.shedaniel.me/" }
 }
 
 base {
@@ -76,7 +77,7 @@ configurations {
 }
 
 dependencies {
-
+    implementation "me.shedaniel.cloth:cloth-config-neoforge:15.0.127"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

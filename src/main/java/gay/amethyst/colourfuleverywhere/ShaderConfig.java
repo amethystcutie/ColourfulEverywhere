@@ -1,4 +1,4 @@
-package com.buuz135.darkmodeeverywhere;
+package gay.amethyst.colourfuleverywhere;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -6,6 +6,7 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
+import org.joml.Vector3d;
 
 import java.io.File;
 import java.io.FileReader;
@@ -20,21 +21,39 @@ public class ShaderConfig {
     private List<ShaderValue> shaders;
     private int version;
     private int selectedShaderIndex;
-    private static final File configFilePath = new File("config" + File.separator + "darkmodeeverywhereshaders.json");
+    private static final File configFilePath = new File("config" + File.separator + "colourfuleverywhere_shaders.json");
 
     public ShaderConfig() {
         this.shaders = new ArrayList<>();
         this.version = 2;
-        ResourceLocation tex_shader_location = ResourceLocation.fromNamespaceAndPath("darkmodeeverywhere", "dark_position_tex");
-        ResourceLocation tex_color_shader_location = ResourceLocation.fromNamespaceAndPath("darkmodeeverywhere", "dark_position_tex_color");
-        this.shaders.add(null);
-        this.shaders.add(new ShaderValue(tex_shader_location, tex_color_shader_location, Component.translatable("gui.darkmodeeverywhere.perfect_dark"), (float)5.5, 16777215));
-        this.shaders.add(new ShaderValue(tex_shader_location, tex_color_shader_location, Component.translatable("gui.darkmodeeverywhere.less_perfect_dark"), (float)3.5, 16777215));
-        this.shaders.add(new ShaderValue(tex_shader_location, tex_color_shader_location, Component.translatable("gui.darkmodeeverywhere.toasted_light"), (float)2, 16777215));
         this.selectedShaderIndex = 0;
     }
- 
+
+    void reloadPresets() {
+        this.shaders.clear();
+        this.shaders.add(null);
+
+        ResourceLocation tex_shader_location = ResourceLocation.fromNamespaceAndPath("colourfuleverywhere", "dark_position_tex");
+        ResourceLocation tex_color_shader_location = ResourceLocation.fromNamespaceAndPath("colourfuleverywhere", "dark_position_tex_color");
+
+        for (String entry : DarkConfig.CLIENT.PRESETS.get()) {
+            try {
+                String[] p = entry.split("\\|");
+                this.shaders.add(new ShaderValue(
+                        tex_shader_location, tex_color_shader_location,
+                        Component.literal(p[0]),
+                        Integer.parseInt(p[1], 16),
+                        Integer.parseInt(p[2], 16),
+                        Integer.parseInt(p[3], 16)
+                ));
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
     public List<ShaderValue> getShaders() {
+        reloadPresets();
         return shaders;
     }
 
@@ -85,14 +104,16 @@ public class ShaderConfig {
         public ResourceLocation texShaderLocation;
         public ResourceLocation texColorShaderLocation;
         public MutableComponent displayName;
-        public float divideFactor;
+        public int lightColour;
+        public int darkColour;
         public int darkColorReplacement;
 
-        public ShaderValue(ResourceLocation texShaderLocation, ResourceLocation texColorShaderLocation, MutableComponent displayName, float divideFactor, int darkColorReplacement) {
+        public ShaderValue(ResourceLocation texShaderLocation, ResourceLocation texColorShaderLocation, MutableComponent displayName, int lightColour, int darkColour, int darkColorReplacement) {
             this.texShaderLocation = texShaderLocation;
             this.texColorShaderLocation = texColorShaderLocation;
             this.displayName = displayName;
-            this.divideFactor = divideFactor;
+            this.lightColour = lightColour;
+            this.darkColour = darkColour;
             this.darkColorReplacement = darkColorReplacement;
         }
     }
