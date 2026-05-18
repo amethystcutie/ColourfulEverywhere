@@ -1,15 +1,17 @@
 package gay.amethyst.colourfuleverywhere;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import cpw.mods.modlauncher.api.INameMappingService;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
+import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 
 
 import java.util.stream.Stream;
 
 public class ClassUtil {
 
-    private static final String SET_SHADER_METHOD_NAME = "setShader";
+    private static final String SET_SHADER_METHOD_NAME = ObfuscationReflectionHelper.remapName(INameMappingService.Domain.METHOD, "m_157427_");
 
     /*
     public static StackTraceElement getCallerCallerClassName() {

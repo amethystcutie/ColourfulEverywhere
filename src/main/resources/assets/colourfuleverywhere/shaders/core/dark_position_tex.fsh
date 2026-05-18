@@ -11,9 +11,6 @@ in vec2 texCoord0;
 out vec4 fragColor;
 
 float sum(vec3 v);
-void vanillaPreProcess();
-void vanillaPostProcess();
-void modMixin();
 
 void main() {
     vec4 color = texture(Sampler0, texCoord0);

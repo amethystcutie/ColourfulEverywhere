@@ -24,6 +24,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModContainer;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.minecraftforge.fml.event.lifecycle.InterModProcessEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 import java.io.IOException;
 import java.util.*;
@@ -40,12 +41,12 @@ public class ClientProxy {
     public static List<ShaderConfig.ShaderValue> SHADER_VALUES = new ArrayList<>();
     public static ShaderConfig.ShaderValue SELECTED_SHADER_VALUE = null;
 
-    public ClientProxy(IEventBus modEventBus, ModContainer modContainer) {
+    public ClientProxy() {
         eventExecutor = new DefaultEventExecutor();
         ShaderConfig.load();
-        modEventBus.addListener(this::registerAllShaders);
-        modEventBus.addListener(this::onConfigReload);
-        modEventBus.addListener(this::imcCallback);
+        FMLJavaModLoadingContext.get().getModEventBus().addListener(this::registerAllShaders);
+        FMLJavaModLoadingContext.get().getModEventBus().addListener(this::onConfigReload);
+        FMLJavaModLoadingContext.get().getModEventBus().addListener(this::imcCallback);
         MinecraftForge.EVENT_BUS.addListener(this::openGui);
     }
 
@@ -91,7 +92,6 @@ public class ClientProxy {
         SELECTED_SHADER_VALUE = SHADER_VALUES.get(CONFIG.getSelectedShaderIndex());
         RenderedClassesTracker.start();
     }
-
     public static ShaderInstance getSelectedTexShader() {
         return TEX_SHADERS.get(SELECTED_SHADER_VALUE);
     }
@@ -107,7 +107,7 @@ public class ClientProxy {
     @SubscribeEvent
     public void onConfigReload(ModConfigEvent.Reloading reloading){ BLACKLISTED_ELEMENTS.clear(); }
 
-    private static boolean blacklistContains(List<? extends String> blacklist, String elementName) {
+    private static boolean blacklistContains(List<String> blacklist, String elementName) {
         return blacklist.stream().anyMatch(elementName::contains);
     }
 
@@ -151,7 +151,7 @@ public class ClientProxy {
     }
 
     @SubscribeEvent
-    public void openGui(ScreenEvent.Init.Pre event){
+    public void openGui(ScreenEvent.Init event){
        if ((event.getScreen() instanceof AbstractContainerScreen && DarkConfig.CLIENT.SHOW_BUTTON_IN_INVENTORY.get()) || (event.getScreen() instanceof TitleScreen && DarkConfig.CLIENT.SHOW_BUTTON_IN_TITLE_SCREEN.get())){
            int x = DarkConfig.CLIENT.GUI_BUTTON_X_OFFSET.get();
            int y = DarkConfig.CLIENT.GUI_BUTTON_Y_OFFSET.get();
