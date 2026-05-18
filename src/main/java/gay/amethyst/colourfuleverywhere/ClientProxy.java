@@ -16,14 +16,14 @@ import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.event.config.ModConfigEvent;
-import net.neoforged.fml.event.lifecycle.InterModProcessEvent;
-import net.neoforged.neoforge.client.event.RegisterShadersEvent;
-import net.neoforged.neoforge.client.event.ScreenEvent;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.client.event.RegisterShadersEvent;
+import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModContainer;
+import net.minecraftforge.fml.event.config.ModConfigEvent;
+import net.minecraftforge.fml.event.lifecycle.InterModProcessEvent;
 
 import java.io.IOException;
 import java.util.*;
@@ -46,19 +46,19 @@ public class ClientProxy {
         modEventBus.addListener(this::registerAllShaders);
         modEventBus.addListener(this::onConfigReload);
         modEventBus.addListener(this::imcCallback);
-        NeoForge.EVENT_BUS.addListener(this::openGui);
+        MinecraftForge.EVENT_BUS.addListener(this::openGui);
     }
 
     private void registerShaderForLoading(RegisterShadersEvent event, ResourceLocation shaderResourceLocation, VertexFormat format) {
         try {
-            DarkModeEverywhere.LOGGER.debug("Registering shader {} for loading", shaderResourceLocation);
+            ColourfulEverywhere.LOGGER.debug("Registering shader {} for loading", shaderResourceLocation);
             ON_SHADERS_LOADED.put(shaderResourceLocation, eventExecutor.newPromise());
             event.registerShader(new DarkShaderInstance(event.getResourceProvider(), shaderResourceLocation, format), (ShaderInstance shaderInstance) -> {
-                DarkModeEverywhere.LOGGER.debug("Shader {} has loaded, resolving promise", shaderResourceLocation);
+                ColourfulEverywhere.LOGGER.debug("Shader {} has loaded, resolving promise", shaderResourceLocation);
                 ON_SHADERS_LOADED.get(shaderResourceLocation).setSuccess(shaderInstance);
             });
         } catch (IOException e) {
-            DarkModeEverywhere.LOGGER.trace("Failed to register shader", e);
+            ColourfulEverywhere.LOGGER.trace("Failed to register shader", e);
         }
     }
 
@@ -113,7 +113,7 @@ public class ClientProxy {
 
     public static boolean isElementNameBlacklisted(String elementName) {
         return BLACKLISTED_ELEMENTS.computeIfAbsent(elementName, (String name) -> {
-            DarkModeEverywhere.LOGGER.debug("Considering {} for element blacklist", name);
+            ColourfulEverywhere.LOGGER.debug("Considering {} for element blacklist", name);
             RenderedClassesTracker.add(name);
             return blacklistContains(MODDED_BLACKLIST, name) || blacklistContains(DarkConfig.CLIENT.METHOD_SHADER_BLACKLIST.get(), name);
         });
@@ -143,9 +143,9 @@ public class ClientProxy {
     }
 
     private Tooltip getShaderSwitchButtonTooltip() {
-        MutableComponent tooltipComponent = (SELECTED_SHADER_VALUE == null ? Component.translatable("gui." + DarkModeEverywhere.MODID + ".light_mode") : SELECTED_SHADER_VALUE.displayName).plainCopy();
+        MutableComponent tooltipComponent = (SELECTED_SHADER_VALUE == null ? Component.translatable("gui." + ColourfulEverywhere.MODID + ".light_mode") : SELECTED_SHADER_VALUE.displayName).plainCopy();
         tooltipComponent.append(Component.literal("\n"));
-        tooltipComponent.append(Component.translatable("gui.tooltip." + DarkModeEverywhere.MODID + ".shader_switch_tooltip").withStyle(ChatFormatting.GRAY));
+        tooltipComponent.append(Component.translatable("gui.tooltip." + ColourfulEverywhere.MODID + ".shader_switch_tooltip").withStyle(ChatFormatting.GRAY));
 
         return Tooltip.create(tooltipComponent);
     }
@@ -161,7 +161,7 @@ public class ClientProxy {
            }
 
            Button.Builder buttonBuilder = Button.builder(
-               Component.translatable("gui." + DarkModeEverywhere.MODID + ".dark_mode"),
+               Component.translatable("gui." + ColourfulEverywhere.MODID + ".dark_mode"),
                button -> {
                    int selectedShaderIndex = getNextShaderValueIndex();
                    CONFIG.setSelectedShaderIndex(selectedShaderIndex);

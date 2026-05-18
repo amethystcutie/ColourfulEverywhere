@@ -1,7 +1,7 @@
 package gay.amethyst.colourfuleverywhere;
 
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -13,26 +13,26 @@ public class DarkConfig {
 
     private static abstract class ConfigClass {
 
-        public ModConfigSpec SPEC;
+        public ForgeConfigSpec SPEC;
 
     }
 
     public static class Client extends ConfigClass {
-        public ModConfigSpec.ConfigValue<Integer> GUI_BUTTON_X_OFFSET;
-        public ModConfigSpec.ConfigValue<Integer> GUI_BUTTON_Y_OFFSET;
-        public ModConfigSpec.ConfigValue<Boolean> SHOW_BUTTON_IN_INVENTORY;
-        public ModConfigSpec.ConfigValue<Integer> TITLE_SCREEN_BUTTON_X_OFFSET;
-        public ModConfigSpec.ConfigValue<Integer> TITLE_SCREEN_BUTTON_Y_OFFSET;
-        public ModConfigSpec.ConfigValue<Boolean> SHOW_BUTTON_IN_TITLE_SCREEN;
-        public ModConfigSpec.ConfigValue<List<? extends String>> METHOD_SHADER_BLACKLIST;
-        public ModConfigSpec.ConfigValue<Boolean> METHOD_SHADER_DUMP;
+        public ForgeConfigSpec.ConfigValue<Integer> GUI_BUTTON_X_OFFSET;
+        public ForgeConfigSpec.ConfigValue<Integer> GUI_BUTTON_Y_OFFSET;
+        public ForgeConfigSpec.ConfigValue<Boolean> SHOW_BUTTON_IN_INVENTORY;
+        public ForgeConfigSpec.ConfigValue<Integer> TITLE_SCREEN_BUTTON_X_OFFSET;
+        public ForgeConfigSpec.ConfigValue<Integer> TITLE_SCREEN_BUTTON_Y_OFFSET;
+        public ForgeConfigSpec.ConfigValue<Boolean> SHOW_BUTTON_IN_TITLE_SCREEN;
+        public ForgeConfigSpec.ConfigValue<List<? extends String>> METHOD_SHADER_BLACKLIST;
+        public ForgeConfigSpec.ConfigValue<Boolean> METHOD_SHADER_DUMP;
 
-        public ModConfigSpec.ConfigValue<List<? extends String>> PRESETS;
+        public ForgeConfigSpec.ConfigValue<List<? extends String>> PRESETS;
 
         public boolean reloadNextTime = false;
 
         public Client() {
-            final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+            final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
             List<String> defaultBlacklist = new ArrayList<>(Arrays.asList(
                 "mezz.jei.common.render.FluidTankRenderer:drawTextureWithMasking",//1.19.1 JEI Path
                 "mezz.jei.library.render.FluidTankRenderer:drawTextureWithMasking",//1.19.2+ JEI Path
@@ -55,13 +55,13 @@ public class DarkConfig {
                 "dzwdz.chat_heads.ChatHeads:renderChatHead" //Chat Heads
             ));
 
-            String TRANSLATION_KEY_BASE = "config." + DarkModeEverywhere.MODID + ".";
+            String TRANSLATION_KEY_BASE = "config." + ColourfulEverywhere.MODID + ".";
             METHOD_SHADER_BLACKLIST = BUILDER.comment(
                     "A list of class:method strings (render methods) that the dark shader will not be applied to.",
                     "Each string consists of the class and the method (or any substring) to block the dark shader.",
                     "For example, 'renderHunger' is sufficient to block 'net.minecraftforge.client.gui.overlay.ForgeGui:renderFood' (either will work).")
                 .translation(TRANSLATION_KEY_BASE + "method_shader_blacklist")
-                .defineList("METHOD_SHADER_BLACKLIST", defaultBlacklist, () -> "",  o -> true );
+                .defineList("METHOD_SHADER_BLACKLIST", defaultBlacklist,  o -> true );
             METHOD_SHADER_DUMP = BUILDER.comment(
                     "Enabling this config will (every 5 seconds) dump which methods were used to render GUIs that the dark shader was applied to",
                     "The dump will consist of a list of class:method strings, e.g. 'net.minecraftforge.client.gui.overlay.ForgeGui:renderFood'",

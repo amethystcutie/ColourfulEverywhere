@@ -2,11 +2,9 @@ package gay.amethyst.colourfuleverywhere;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
-import org.joml.Vector3d;
 
 import java.io.File;
 import java.io.FileReader;
@@ -33,8 +31,8 @@ public class ShaderConfig {
         this.shaders.clear();
         this.shaders.add(null);
 
-        ResourceLocation tex_shader_location = ResourceLocation.fromNamespaceAndPath("colourfuleverywhere", "dark_position_tex");
-        ResourceLocation tex_color_shader_location = ResourceLocation.fromNamespaceAndPath("colourfuleverywhere", "dark_position_tex_color");
+        ResourceLocation tex_shader_location = new ResourceLocation("colourfuleverywhere", "dark_position_tex");
+        ResourceLocation tex_color_shader_location = new ResourceLocation("colourfuleverywhere", "dark_position_tex_color");
 
         for (String entry : DarkConfig.CLIENT.PRESETS.get()) {
             try {
@@ -59,7 +57,7 @@ public class ShaderConfig {
 
     public void setSelectedShaderIndex(int index) {
         selectedShaderIndex = index;
-        DarkModeEverywhere.LOGGER.debug("Selected shader index updated to {}", selectedShaderIndex);
+        ColourfulEverywhere.LOGGER.debug("Selected shader index updated to {}", selectedShaderIndex);
         new Thread(ShaderConfig::createDefaultConfigFile).start();
     }
 
@@ -70,7 +68,7 @@ public class ShaderConfig {
     private static Gson createGson() {
         return new GsonBuilder()
                 .setPrettyPrinting()
-                .registerTypeAdapter(MutableComponent.class, new Component.SerializerAdapter(RegistryAccess.EMPTY))
+                .registerTypeAdapter(MutableComponent.class, new Component.Serializer())
                 .create();
     }
 

@@ -2,7 +2,6 @@ package gay.amethyst.colourfuleverywhere.mixins;
 
 import gay.amethyst.colourfuleverywhere.ClassUtil;
 import gay.amethyst.colourfuleverywhere.ClientProxy;
-import gay.amethyst.colourfuleverywhere.DarkModeEverywhere;
 import gay.amethyst.colourfuleverywhere.DarkShaderInstance;
 import com.mojang.blaze3d.vertex.VertexBuffer;
 import net.minecraft.client.renderer.ShaderInstance;
